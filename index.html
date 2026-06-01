@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncError: Recall - AI 기억 동기화 인터페이스</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- CRT Scanline & Glitch Overlay Effects -->
+  <div class="crt-overlay"></div>
+  <div class="crt-vignette"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="glitch-text" data-text="SYNCERROR: RECALL">SYNCERROR: RECALL</span>
+        <span class="version-tag">[v1.0.4-NEURAL]</span>
+      </div>
+      <div class="system-status">
+        <span class="status-pulse"></span>
+        <span class="status-text">NEURO-LINK ACTIVE</span>
+      </div>
+    </header>
+
+    <!-- Game Viewport (The CRT Terminal Screen) -->
+    <main class="terminal-screen" id="terminal-screen">
+      
+      <!-- Screen 1: Start Screen -->
+      <section class="screen-content active" id="start-screen">
+        <div class="brand-showcase">
+          <div class="brain-icon-wrapper">
+            <svg class="brain-svg" viewBox="0 0 100 100">
+              <path d="M50,15 C30,15 15,30 15,50 C15,62 21,72 30,78 L35,90 L45,90 L45,80 L55,80 L55,90 L65,90 L70,78 C79,72 85,62 85,50 C85,30 70,15 50,15 Z" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="2 2" />
+              <path d="M50,25 C40,25 32,33 32,45 C32,50 34,55 38,58 L40,65 L45,65 L45,55 L55,55 L55,65 L60,65 L62,58 C66,55 68,50 68,45 C68,33 60,25 50,25 Z" fill="none" stroke="var(--pink)" stroke-width="1.5" />
+              <line x1="50" y1="15" x2="50" y2="80" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="5 5" />
+              <circle cx="50" cy="45" r="4" fill="var(--yellow)" />
+            </svg>
+          </div>
+          <h1 class="game-title">SyncError: Recall</h1>
+          <p class="subtitle">
+            [시스템 알림] 자아 복원 프로그램 가동 중. AI가 복구해 주는 10개의 기억 시나리오 속에서 교묘하게 왜곡된 단 하나의 <span class="text-cyan" style="font-weight: bold;">동기화 오류(SyncError)</span>를 찾아 제거하십시오. 당신의 진짜 과거를 지켜내야 합니다.
+          </p>
+          <div class="system-warnings">
+            <div class="warning-item">
+              <span class="warning-icon">⚠</span>
+              <span class="warning-msg">경고: AI는 동기화 속도를 높이기 위해 그럴듯한 거짓 기억(Hallucination)을 주입합니다.</span>
+            </div>
+            <div class="warning-item">
+              <span class="warning-icon">⚠</span>
+              <span class="warning-msg">주의: 공식 데이터와 불일치하는 단 하나의 오류(SyncError)만 골라내십시오.</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-start">동기화 시작</button>
+        </div>
+      </section>
+
+      <!-- Screen 2: Game Board -->
+      <section class="screen-content" id="game-board-screen">
+        <!-- Status Bar -->
+        <div class="game-status-bar">
+          <div class="status-metric">
+            <span class="metric-label">EPISODE:</span>
+            <span class="metric-value text-cyan" id="episode-num">01 / 10</span>
+          </div>
+          <div class="status-metric">
+            <span class="metric-label">SYNC RATE (목표 100%):</span>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="sync-progress" style="width: 0%"></div>
+            </div>
+            <span class="metric-value text-cyan" id="sync-percent">0%</span>
+          </div>
+          <div class="status-metric">
+            <span class="metric-label">MEMORY INTEGRITY:</span>
+            <div class="progress-bar-container danger">
+              <div class="progress-bar" id="integrity-progress" style="width: 100%"></div>
+            </div>
+            <span class="metric-value text-pink" id="integrity-percent">100%</span>
+          </div>
+        </div>
+
+        <div class="workspace-layout">
+          <!-- Left: Fact Database -->
+          <div class="workspace-pane pane-left">
+            <div class="pane-header">
+              <span class="pane-title">FACT DATABASE [기록 데이터베이스]</span>
+              <span class="pulse-indicator">SECURE</span>
+            </div>
+            <div class="pane-body" id="fact-database-content">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- Right: AI Reconstruction Node -->
+          <div class="workspace-pane pane-right">
+            <div class="pane-header">
+              <span class="pane-title">AI NEURAL RECONSTRUCTION [기억 재구축]</span>
+              <span class="pulse-indicator warning">SYNTHESIZING...</span>
+            </div>
+            <div class="pane-body">
+              <div class="ai-avatar-speech">
+                <div class="ai-speech-bubble">
+                  <p id="ai-speech-text">환자 정체성 복구 알고리즘 구동 중... 신경망에서 기억 조각 3개를 인출했습니다. 이 중 **하나의 명백한 동기화 오류(SyncError)**를 클릭하여 제거하십시오.</p>
+                </div>
+              </div>
+              <div class="memory-fragments-container" id="memory-fragments-list">
+                <!-- 3 Memory fragments populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Ending Screen -->
+      <section class="screen-content" id="ending-screen">
+        <div class="ending-showcase" id="ending-content">
+          <!-- Dynamically populated ending depending on score -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sections: Presentation & statement -->
+    <div class="presentation-sections">
+      
+      <!-- Section A: How To Play -->
+      <section class="info-section card" id="instructions-section">
+        <h2>🎮 SYNCERROR: RECALL 플레이 가이드</h2>
+        <div class="instruction-grid">
+          <div class="instruction-card">
+            <div class="step-num">01</div>
+            <h3>팩트 체크</h3>
+            <p>화면 좌측의 **FACT DATABASE**에서 당시 사고, 경력, 통화 로그 등 변하지 않는 '진실 증거'를 주의 깊게 읽어보십시오.</p>
+          </div>
+          <div class="instruction-card">
+            <div class="step-num">02</div>
+            <h3>모순 추리</h3>
+            <p>우측의 AI가 제시하는 **3개의 기억 조각** 중 팩트와 논리적, 상황적으로 모순을 일으키는 **단 하나의 오답(SyncError)**을 찾아 클릭하십시오.</p>
+          </div>
+          <div class="instruction-card">
+            <div class="step-num">03</div>
+            <h3>자아 복원</h3>
+            <p>올바른 선택을 하면 **동기화율(Sync Rate)**이 상승하고, 틀리면 **자아 무결성(Integrity)**이 감소합니다. 자아 무결성이 0%가 되지 않게 끝까지 도달하십시오!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Artist Statement -->
+      <section class="info-section card" id="statement-section">
+        <h2>🎨 아티스트 스테이트먼트 (Artist Statement)</h2>
+        <div class="statement-content" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; text-align: justify;">
+          <p style="margin-bottom: 15px;">
+            《SyncError: Recall》은 생성형 AI가 주는 '그럴듯한 오답'을 비판 없이 수용할 때 우리의 과거와 자아가 어떻게 편집될 수 있는지 실험해보기 위해 기획된 작품입니다. 단순히 오류를 찾아내는 기능적 게임을 넘어, 기계가 가공한 기억과 인간의 진짜 역사가 충돌하는 심리적 긴장을 브라우저 화면을 통해 담아냈습니다.
+          </p>
+          <p style="margin-bottom: 15px;">
+            플레이어는 화면 좌측의 고정된 진실 기록인 'FACT DATABASE'를 먼저 분석하고, 우측의 AI가 재구축해 주는 3가지 기억 진술문과 대조하게 됩니다. 이 중 팩트와 상황적·논리적으로 어긋나는 단 하나의 오류를 찾아 마우스로 정확히 클릭하여 걸러내야 하며, 성공적인 판단은 자아 복원율을 높이지만 잘못된 선택은 무결성을 하락시키고 결국 AI에 지배당하는 왜곡된 정체성의 엔딩으로 이어집니다.
+          </p>
+          <p style="margin-bottom: 15px;">
+            본 작품은 생성형 AI 시대의 정보 신뢰성을 깊이 있게 다루며, 이를 위해 언어 모델이 사실무근인 정보를 지극히 정교하고 자연스럽게 지어내는 '할루시네이션(Hallucination)' 현상을 인간의 왜곡된 기억 서사로 시각화했습니다. 플레이어가 AI의 설득력 있는 목소리에 무비판적으로 동의하며 가짜 과거를 수용할 때 자신의 본래 역사가 지워지는 경험은, 왜곡된 디지털 정보가 넘쳐나는 현대 사회에서 우리가 지켜내야 할 '비판적 리터러시'에 대한 진지한 성찰을 요구합니다.
+          </p>
+          <p class="highlight-box" style="padding: 12px; font-size: 0.85rem; border: 1px solid var(--cyan-dim); background-color: rgba(0, 240, 255, 0.01); color: var(--text-primary) !important; border-radius: 6px; line-height: 1.5; margin-top: 5px;">
+            <strong>[AI와의 협업 과정]</strong> 이 작품은 기획부터 코딩까지 AI 에이전트 Antigravity와의 Vibe Coding으로 완성되었습니다. 전체 스토리 라인과 10가지 에피소드의 구체적인 논리 구조를 기획한 후, AI가 브라우저 환경에서 이를 매끄럽게 구현하도록 Vanilla JS 게임 코어 설계와 Web Audio API를 활용한 효과음 합성 코드 작성을 도왔습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>© 2026. Art & Technology Interaction Project. Created using AI Collaboration.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
